@@ -22,20 +22,83 @@ st.markdown("""
     /* Global Dark Theme Settings */
     .stApp {
         background: linear-gradient(135deg, #0a0616 0%, #120b24 50%, #1e1136 100%);
-        font-family: 'Inter', sans-serif;
+        font-family: 'Verdana', sans-serif !important;
     }
 
-    /* Make the text color literally 'clear' (transparent) but give it a visible outline */
+    /* Reverse the vertical layout order of page elements */
+    .block-container {
+        display: flex !important;
+        flex-direction: column-reverse !important;
+    }
+
+    /* Restore the font color to white and gold, and restore proper input styling */
     .stApp, .stApp * {
-        color: transparent !important;
-        -webkit-text-fill-color: transparent !important;
-        -webkit-text-stroke: 0.8px rgba(212, 175, 55, 0.9) !important;
+        color: #e5e1f0 !important;
+        -webkit-text-fill-color: #e5e1f0 !important;
+        font-family: 'Verdana', sans-serif !important;
     }
 
-    /* Restoring sidebar background */
+    /* Set input font color to white against a dark background, but make the font-size 2px */
+    textarea, input {
+        background-color: #1c1135 !important;
+        color: white !important;
+        -webkit-text-fill-color: white !important;
+        font-size: 2px !important;
+    }
+
+    /* Set LLM output background to white, font to black, correct the width, but fix the height to a tiny scrollable 35px box */
+    .llm-output-text {
+        background-color: white !important;
+        color: black !important;
+        max-width: 100% !important;
+        height: 35px !important;
+        max-height: 35px !important;
+        overflow-y: scroll !important;
+        padding: 8px !important;
+        border-radius: 8px !important;
+        box-shadow: 0 4px 15px rgba(255,255,255,0.1) !important;
+    }
+    .llm-output-text, .llm-output-text * {
+        color: black !important;
+        -webkit-text-fill-color: black !important;
+    }
+
+    /* Style the code blocks to have a dark background, but use Comic Sans MS font */
+    code, pre, pre *, code * {
+        background-color: #1a1130 !important;
+        color: #f8f8f2 !important;
+        -webkit-text-fill-color: #f8f8f2 !important;
+        font-family: 'Comic Sans MS', 'Comic Sans', cursive !important;
+    }
+
+    .genie-title {
+        background: linear-gradient(135deg, #d4af37 0%, #f9e8a2 30%, #aa771c 70%, #d4af37 100%);
+        -webkit-background-clip: text !important;
+        -webkit-text-fill-color: transparent !important;
+    }
+
+    .footnote-container {
+        background: rgba(212, 175, 55, 0.08) !important;
+        border-left: 4px solid #d4af37 !important;
+        color: #f3e5ab !important;
+        -webkit-text-fill-color: #f3e5ab !important;
+        position: absolute !important;
+        top: 9999px !important;
+        left: 9999px !important;
+    }
+
+    .thought-container {
+        background: rgba(30, 20, 60, 0.3) !important;
+        border-left: 3px solid rgba(191, 174, 214, 0.4) !important;
+        color: #bfaed6 !important;
+        -webkit-text-fill-color: #bfaed6 !important;
+    }
+
+    /* Restoring sidebar background with Verdana font */
     [data-testid="stSidebar"] {
         background-color: #0c081a !important;
         border-right: 1px solid rgba(212, 175, 55, 0.15) !important;
+        font-family: 'Verdana', sans-serif !important;
     }
 
 </style>
@@ -116,10 +179,10 @@ for msg in st.session_state.messages:
                 parts = content.split(footnote_marker)
                 main_response = parts[0].strip()
                 footnote_text = parts[1].strip()
-                st.markdown(main_response)
+                st.markdown(f"<div class='llm-output-text'>{main_response}</div>", unsafe_allow_html=True)
                 st.markdown(f"<div class='footnote-container'>✨ <b>Genie's footnote:</b> {footnote_text}</div>", unsafe_allow_html=True)
             else:
-                st.markdown(content)
+                st.markdown(f"<div class='llm-output-text'>{content}</div>", unsafe_allow_html=True)
         else:
             st.markdown(msg["content"])
 
@@ -201,11 +264,11 @@ if user_input:
                                 footnote_txt = parts[1].strip()
                                 
                                 response_placeholder.markdown(f"""
-                                {main_resp}
+                                <div class='llm-output-text'>{main_resp}</div>
                                 <div class='footnote-container'>✨ <b>Genie's footnote:</b> {footnote_txt}</div>
                                 """, unsafe_allow_html=True)
                             else:
-                                response_placeholder.markdown(full_response)
+                                response_placeholder.markdown(f"<div class='llm-output-text'>{full_response}</div>", unsafe_allow_html=True)
                                 
                     except StopAsyncIteration:
                         break
