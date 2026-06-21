@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Pax Mundi Debate: Historical Paths to World Peace</title>
+    <meta name="description" content="An interactive multi-agent debate simulation featuring Gandhi, Napoleon Bonaparte, and Hannibal Barca, discussing the path to world peace.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Link CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="stars-bg"></div>
+    <div class="glow-container">
+        <div class="glow-orb primary-glow"></div>
+        <div class="glow-orb secondary-glow"></div>
+    </div>
+
+    <header class="app-header">
+        <h1 class="main-title">Pax Mundi</h1>
+        <p class="subtitle">A Council of Three Eras on the Achievement of World Peace</p>
+    </header>
+
+    <main class="main-container">
+        <!-- Control Dashboard -->
+        <section class="control-panel glass">
+            <div class="status-container">
+                <span class="status-indicator idle" id="status-pulse"></span>
+                <span class="status-text" id="status-message">Ready to start the council</span>
+            </div>
+            <div class="control-buttons">
+                <button id="btn-start" class="btn btn-primary">
+                    <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> Start Council
+                </button>
+                <button id="btn-reset" class="btn btn-secondary" disabled>
+                    <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M17.65 6.35A7.958 7.958 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg> Reset
+                </button>
+            </div>
+        </section>
+
+        <!-- Characters Stage -->
+        <section class="characters-grid">
+            <!-- GANDHI -->
+            <div class="character-card glass" id="card-Gandhi" data-speaker="Gandhi">
+                <div class="card-border-glow"></div>
+                <div class="avatar-wrapper">
+                    <img src="assets/gandhi.png" alt="Mahatma Gandhi" class="avatar">
+                    <div class="active-badge">SPEAKING</div>
+                </div>
+                <div class="character-info">
+                    <h2 class="char-name">Gandhi</h2>
+                    <span class="char-philosophy">Non-Violence (Satyagraha)</span>
+                </div>
+                <div class="quote-bubble">
+                    <p class="quote-text" id="quote-Gandhi">"Non-violence is the greatest force at the disposal of mankind."</p>
+                </div>
+            </div>
+
+            <!-- NAPOLEON -->
+            <div class="character-card glass" id="card-Napoleon" data-speaker="Napoleon">
+                <div class="card-border-glow"></div>
+                <div class="avatar-wrapper">
+                    <img src="assets/napoleon.png" alt="Napoleon Bonaparte" class="avatar">
+                    <div class="active-badge">SPEAKING</div>
+                </div>
+                <div class="character-info">
+                    <h2 class="char-name">Napoleon</h2>
+                    <span class="char-philosophy">Imperial Order & Legal Unity</span>
+                </div>
+                <div class="quote-bubble">
+                    <p class="quote-text" id="quote-Napoleon">"Peace is only achieved when the strong unify and govern the weak."</p>
+                </div>
+            </div>
+
+            <!-- HANNIBAL -->
+            <div class="character-card glass" id="card-Hannibal" data-speaker="Hannibal">
+                <div class="card-border-glow"></div>
+                <div class="avatar-wrapper">
+                    <img src="assets/hannibal.png" alt="Hannibal Barca" class="avatar">
+                    <div class="active-badge">SPEAKING</div>
+                </div>
+                <div class="character-info">
+                    <h2 class="char-name">Hannibal</h2>
+                    <span class="char-philosophy">Sovereignty & Balance of Power</span>
+                </div>
+                <div class="quote-bubble">
+                    <p class="quote-text" id="quote-Hannibal">"Vigilance, strength, and defensive alliances preserve liberty and peace."</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Work Stage -->
+        <div class="debate-workspace">
+            <!-- Live Thoughts Console -->
+            <section class="console-box glass">
+                <div class="console-header">
+                    <div class="console-controls">
+                        <span class="dot red"></span>
+                        <span class="dot yellow"></span>
+                        <span class="dot green"></span>
+                    </div>
+                    <h3 class="console-title" id="console-title">Agent Thinking Console</h3>
+                </div>
+                <div class="console-body" id="console-body">
+                    <div class="terminal-line placeholder-text">> Waiting for the debate to begin. Agent reasoning will stream here in real-time.</div>
+                </div>
+            </section>
+
+            <!-- Debate Feed -->
+            <section class="feed-box glass">
+                <div class="feed-header">
+                    <h3 class="feed-title">Debate Transcript</h3>
+                    <div class="feed-controls">
+                        <label class="toggle-container">
+                            <input type="checkbox" id="chk-autoscroll" checked>
+                            <span class="toggle-slider"></span>
+                            <span class="toggle-label">Auto-scroll</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="feed-body" id="feed-body">
+                    <div class="system-message">Click "Start Council" to begin the historical simulation.</div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="app-footer">
+        <p>&copy; 2026 Pax Mundi Project. Powered by Google Antigravity SDK.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
